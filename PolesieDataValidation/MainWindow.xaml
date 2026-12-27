@@ -1,0 +1,134 @@
+﻿<Window x:Class="PolesieDataValidation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Молочный комбинат «Полесье» — проверка ФИО"
+        Width="900"
+        Height="650"
+        MinWidth="680"
+        MinHeight="500"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="42"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,8,0,12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,20">
+            <TextBlock Text="Молочный комбинат «Полесье»"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#1E293B"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock Text="Получение и проверка ФИО клиента"
+                       FontSize="16"
+                       Foreground="#64748B"
+                       Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="12"
+                Padding="20">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Подключение к API -->
+                <StackPanel>
+                    <TextBlock Text="Подключение к API"
+                               FontSize="17"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="ApiAddressBox"
+                             IsReadOnly="True"
+                             IsTabStop="False"
+                             Text="http://localhost:4444/TransferSimulator/fullName"/>
+
+                    <Button x:Name="GetDataButton"
+                            Content="Получить ФИО из API"
+                            Click="GetDataButton_Click"
+                            TabIndex="0"/>
+                </StackPanel>
+
+                <!-- ФИО -->
+                <StackPanel Grid.Row="1"
+                            Margin="0,20,0,0">
+
+                    <Label Content="ФИО клиента"
+                           Target="{Binding ElementName=FullNameBox}"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Padding="0"/>
+
+                    <TextBox x:Name="FullNameBox"
+                             MaxLength="150"
+                             TabIndex="1"
+                             TextChanged="FullNameBox_TextChanged"/>
+
+                    <TextBlock x:Name="InputHintText"
+                               Text="Допускаются буквы, пробелы и дефис."
+                               Foreground="#64748B"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <!-- Проверка -->
+                <Button x:Name="ValidateButton"
+                        Grid.Row="2"
+                        Margin="0,16,0,0"
+                        Content="Проверить ФИО"
+                        Click="ValidateButton_Click"
+                        TabIndex="2"/>
+
+                <!-- Результат -->
+                <Border Grid.Row="3"
+                        Margin="0,20,0,0"
+                        Padding="14"
+                        Background="#F1F5F9"
+                        CornerRadius="8">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Результат проверки"
+                                       FontWeight="SemiBold"
+                                       FontSize="16"
+                                       Margin="0,0,0,8"/>
+
+                            <TextBlock x:Name="ResultText"
+                                       Text="Ожидание запроса..."
+                                       FontSize="16"
+                                       Foreground="#475569"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
